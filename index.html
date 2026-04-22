@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: black;
+        color: white;
+        text-align: center;
+        padding: 50px;
+    }
+
+    h2 {
+        margin-bottom: 20px;
+        animation: bounce 1.2s infinite;
+    }
+
+    @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(10px); }
+    }
+
+    img {
+        width: 200px;
+        cursor: pointer;
+        transition: transform 0.2s;
+    }
+
+    img:hover {
+        transform: scale(1.1);
+    }
+
+    #letter {
+        opacity: 0;
+        visibility: hidden;
+        margin-top: 30px;
+        padding: 20px;
+        background: #111;
+        border-radius: 10px;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+        box-shadow: 0 0 15px rgba(255,255,255,0.1);
+        text-align: left;
+        transition: opacity 1s ease;
+    }
+
+    #letter.show {
+        opacity: 1;
+        visibility: visible;
+    }
+</style>
+</head>
+
+<body>
+
+<h2>Click ↓</h2>
+
+<img src="i.gif" onclick="startLetter()" alt="Clickable GIF">
+
+<div id="letter">
+    <h3>I is for <b>Interactions</b></h3>
+    <p id="text"></p>
+</div>
+
+    <div class="video-link">
+        <p>There’s something I want you to listen to:</p>
+        <a href="https://www.youtube.com/watch?v=CKI8iQTgZKU&list=RDCKI8iQTgZKU&start_radio=1" target="_blank">
+            Click here to watch
+        </a>
+    </div>
+
+<script>
+const message = `I’ve been thinking about us, not just the easy moments, but all of it.
+
+The laughter, the comfort, the way things feel light when we’re in sync and also the misunderstandings, the tension, the moments where things don’t land the way we hoped. And strangely, I’ve come to realize that I value both.
+
+Because even the difficult parts of us don’t feel empty. They mean something. They show that we’re trying, that we care enough to react, to question, to feel deeply instead of just staying surface-level. And while they’re not always easy, they’ve taught me more than I expected.
+
+You’ve challenged the way I think, the way I listen, the way I respond. You’ve made me more aware of my own flaws, not in a way that tears me down, but in a way that pushes me to do better. To understand more. To be more careful with the things that matter.
+
+And the good moments feel even more meaningful because of that. They’re not just there by chance, they’re built. Built from learning each other, from adjusting, from choosing to stay and try again even after things get hard.
+
+I don’t just enjoy us when everything is perfect. I enjoy us because we’re real. Because we’re growing. Because every part of this, even the uncomfortable ones, feels like it’s shaping something better between us.
+
+And I wouldn’t trade that for something easier but empty. I love you baby!`;
+
+let index = 0;
+
+function typeWriter() {
+    if (index < message.length) {
+        document.getElementById("text").innerHTML += message.charAt(index);
+        index++;
+        setTimeout(typeWriter, 25);
+    }
+}
+
+function startLetter() {
+    const letter = document.getElementById("letter");
+    letter.classList.add("show");
+
+    if (index === 0) {
+        typeWriter();
+    }
+}
+</script>
+
+</body>
+</html>
